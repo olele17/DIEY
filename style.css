@@ -140,9 +140,11 @@ img { display: block; max-width: 100%; }
 .env-hint {
   position: absolute; left: 0; right: 0; top: 80%; margin: 0; text-align: center;
   font: 500 1.15cqh/1.4 var(--serif); font-size: max(11px, 1.15cqh);
-  letter-spacing: .24em; text-transform: uppercase; color: var(--wine-ink);
+  letter-spacing: .24em; text-transform: uppercase; color: #f0d79c; font-weight: 600;
   animation: hint 2.4s ease-in-out infinite;
 }
+/* téléphone en paysage : le texte descend pour laisser la place à la main */
+@media (max-height: 500px) { .env-hint { top: 88%; } }
 @keyframes hint { 50% { opacity: .45; } }
 
 /* cachet de cire */
@@ -156,6 +158,7 @@ img { display: block; max-width: 100%; }
     inset 0 0 0 .5cqh rgba(255, 236, 190, .25),
     inset 0 -.6cqh 1.2cqh rgba(80, 50, 10, .35),
     0 .8cqh 1.6cqh rgba(80, 55, 20, .35);
+  overflow: visible;
   transition: transform .5s var(--ease), opacity .45s ease .15s;
   animation: sealPulse 2.4s ease-in-out infinite;
 }
@@ -172,7 +175,48 @@ img { display: block; max-width: 100%; }
 .seal:focus-visible { outline: 2px solid #e9c98a; outline-offset: 4px; }
 @keyframes sealPulse { 50% { transform: translate(-50%, -50%) scale(1.05); } }
 
+/* ondes dorées autour du sceau : on voit tout de suite qu'il faut le toucher */
+.seal::before, .seal::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  border: 2px solid rgba(240, 215, 156, .85); pointer-events: none;
+  animation: sealWave 2.4s ease-out infinite;
+}
+.seal::after { animation-delay: 1.2s; }
+@keyframes sealWave {
+  0% { transform: scale(.92); opacity: .9; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+/* halo lumineux permanent */
+.seal { box-shadow:
+    inset 0 0 0 .5cqh rgba(255, 236, 190, .25),
+    inset 0 -.6cqh 1.2cqh rgba(80, 50, 10, .35),
+    0 .8cqh 1.6cqh rgba(80, 55, 20, .35),
+    0 0 0 4px rgba(240, 215, 156, .25),
+    0 0 34px 6px rgba(240, 200, 120, .45); }
+
+/* main (index) qui tapote le sceau */
+.seal-hand {
+  --s: max(58px, 7.6cqh);
+  position: absolute; z-index: 4; pointer-events: none;
+  width: var(--s); height: auto;
+  /* bout du doigt posé sur le bord bas-droit du sceau */
+  left: calc(50% + max(76px, 10.5cqh) * .18);
+  top: calc(59% + max(76px, 10.5cqh) * .22);
+  transform-origin: 44% 5%; transform: rotate(-18deg);
+  fill: #fdf3e6; stroke: #6b1f33; stroke-width: .7; stroke-linejoin: round;
+  filter: drop-shadow(0 4px 6px rgba(20, 4, 9, .45));
+  animation: handTap 1.6s ease-in-out infinite;
+  transition: opacity .3s;
+}
+@keyframes handTap {
+  0%, 100% { transform: rotate(-18deg) translate(14%, 22%); }
+  45% { transform: rotate(-18deg) translate(0, 0) scale(.94); }
+  60% { transform: rotate(-18deg) translate(0, 0) scale(.94); }
+}
+
 /* --- ouverture --- */
+.cover.unsealed .seal-hand { animation: none; opacity: 0; }
+.cover.unsealed .seal::before, .cover.unsealed .seal::after { animation: none; opacity: 0; }
 .cover.unsealed .seal { animation: none; transform: translate(-50%, -50%) scale(1.35) rotate(-8deg); opacity: 0; }
 .cover.unsealed .env-hint { animation: none; opacity: 0; transition: opacity .3s; }
 .cover.unsealed .env-flap { transform: rotateX(180deg); opacity: 0; }

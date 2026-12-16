@@ -297,12 +297,21 @@ const WHATSAPP = "";
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 
-  // Album photo : images/album-1.jpg, album-2.jpg… (jusqu'à 40), seules celles présentes s'affichent
+  // Album photo : images/album-1.jpg, album-2.jpg… (jusqu'à 40), seules celles présentes s'affichent.
+  // On cherche dans l'ordre et on s'arrête après deux numéros manquants de suite
+  // (évite des dizaines de requêtes inutiles sur les données mobiles des invités).
   const ALBUM_MAX = 40;
   let album = [];
-  Promise.all(Array.from({ length: ALBUM_MAX }, (_, i) => `images/album-${i + 1}.jpg`).map(src => exists(src).then(ok => ok && src)))
+  (async () => {
+    const found = []; let misses = 0;
+    for (let i = 1; i <= ALBUM_MAX && misses < 2; i++) {
+      const src = `images/album-${i}.jpg`;
+      if (await exists(src)) { found.push(src); misses = 0; } else misses++;
+    }
+    return found;
+  })()
     .then(res => {
-      album = res.filter(Boolean);
+      album = res;
       if (!album.length) return; // aucune photo : message « bientôt »
       $("album-grid").innerHTML = album.map((src, i) =>
         `<button class="tile reveal" type="button" data-i="${i}" style="transition-delay:${(i % 3) * 110}ms" aria-label="Agrandir la photo ${i + 1} de l'album">
