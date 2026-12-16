@@ -2,7 +2,7 @@
 //  Numéro WhatsApp qui reçoit les confirmations (format 221XXXXXXXXX,
 //  sans "+" ni espaces). Laissez vide pour masquer les boutons WhatsApp.
 // =====================================================================
-const WHATSAPP = "221787332850";
+const WHATSAPP = "";
 
 // Les autres réglages (Google Form, horaires, adresses, contacts) sont dans config.js
 {

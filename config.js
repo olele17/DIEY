@@ -10,7 +10,7 @@ window.APP_CONFIG = {
   //    NOM · TELEPHONE · PRESENCE · NOMBRE · MESSAGE
   //  (marche à suivre détaillée dans LISEZMOI.md)
   // ===================================================================
-  GOOGLE_FORM_LIEN_PREREMPLI: "",
+  GOOGLE_FORM_LIEN_PREREMPLI: "https://docs.google.com/forms/d/e/1FAIpQLSdqjYvLahoYOt3zSxujVI91M9LExSBkqjZ7PFu4N6oSzOttQA/viewform?usp=pp_url&entry.2005620554=NOM&entry.1045781291=TELEPHONE&entry.1065046570=PRESENCE&entry.1166974658=NOMBRE&entry.1945655778=MESSAGE",
 
   // Le numéro WhatsApp des confirmations se règle en haut de script.js (constante WHATSAPP).
 

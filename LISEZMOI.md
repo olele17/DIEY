@@ -12,19 +12,21 @@
 
 Astuce : ouvrir `index.html?apercu` saute l'écran d'ouverture (pratique pour vérifier une modification).
 
-## Recevoir les réponses sur WhatsApp
-Le bouton « Envoyer ma réponse par WhatsApp » ouvre WhatsApp avec la réponse de l'invité
-déjà rédigée vers le numéro réglé en haut de `script.js` (`const WHATSAPP = "221787332850"`).
-L'invité n'a plus qu'à appuyer sur « Envoyer ». Pour revenir au Google Form seul, videz ce numéro.
+## Recevoir les réponses : Google Form (sans base de données)
+Le formulaire « Confirmez votre présence » est relié au Google Form
+https://docs.google.com/forms/d/e/1FAIpQLSdqjYvLahoYOt3zSxujVI91M9LExSBkqjZ7PFu4N6oSzOttQA/viewform
+(lien prérempli dans `config.js`). Les réponses arrivent dans l'onglet **Réponses** du formulaire ;
+l'icône Google Sheets de cet onglet les met dans un tableau.
 
-## Recevoir aussi les réponses dans un tableau : Google Form (facultatif)
-Les réponses du formulaire « Confirmez votre présence » arrivent dans un Google Form,
-et donc dans un tableau Google Sheets. Aucun serveur ni base de données à gérer.
+Important : ne renommez pas, ne supprimez pas et ne changez pas le type des 5 questions
+(toutes en « Réponse courte », sauf le petit mot en « Paragraphe »), et n'activez pas la
+collecte des adresses e-mail, sinon les réponses du site ne seraient plus enregistrées.
+Si vous recréez le formulaire, refaites le lien prérempli :
 
 1. Sur https://forms.google.com, créer un formulaire vierge avec **5 questions de type « Réponse courte »**
    (« Paragraphe » pour le message) :
    Nom · Téléphone · Présence · Nombre de personnes · Message.
-   Aucune question ne doit être obligatoire, et il ne faut pas activer la collecte des adresses e-mail.
+   Il ne faut pas activer la collecte des adresses e-mail.
 2. Menu **⋮** (en haut à droite) → **Obtenir le lien prérempli**.
 3. Remplir chaque question avec son mot-clé, en majuscules :
    `NOM` · `TELEPHONE` · `PRESENCE` · `NOMBRE` · `MESSAGE`
