@@ -2,7 +2,7 @@
 //  Numéro WhatsApp qui reçoit les confirmations (format 221XXXXXXXXX,
 //  sans "+" ni espaces). Laissez vide pour masquer les boutons WhatsApp.
 // =====================================================================
-const WHATSAPP = "";
+const WHATSAPP = "221787332850";
 
 // Les autres réglages (Google Form, horaires, adresses, contacts) sont dans config.js
 {
@@ -550,6 +550,23 @@ const WHATSAPP = "";
     $("rsvp").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
   }
 
+  // Avec un numéro WhatsApp : le bouton ouvre WhatsApp avec la réponse déjà rédigée
+  // vers ce numéro ; l'invité n'a plus qu'à appuyer sur « Envoyer ».
+  // (Si un Google Form est aussi configuré, la réponse y est enregistrée en plus.)
+  const SUBMIT_LABEL = HAS_WA ? "Envoyer ma réponse par WhatsApp" : "Envoyer ma réponse";
+  $("f-submit").textContent = SUBMIT_LABEL;
+  function sendViaWhatsApp(d) {
+    const link = waLink(recap(d));
+    window.open(link, "_blank"); // dans le geste de l'invité : pas bloqué par le navigateur
+    if (GFORM) sendToGoogleForm(d).catch(err => console.error("Google Form :", err));
+    $("d-title").textContent = "Plus qu'une étape !";
+    $("d-text").textContent = "WhatsApp s'est ouvert avec votre réponse : appuyez sur « Envoyer » pour nous la transmettre. S'il ne s'est pas ouvert, utilisez le bouton ci-dessous.";
+    $("d-wa").href = link;
+    $("d-wa").textContent = "Ouvrir WhatsApp";
+    $("d-wa").hidden = false;
+    showOnly("done");
+  }
+
   let lastData = null;
   async function send(d) {
     const btns = [$("f-submit"), $("x-retry")];
@@ -579,7 +596,7 @@ const WHATSAPP = "";
       showOnly("fail");
     } finally {
       btns.forEach(b => { b.disabled = false; });
-      $("f-submit").textContent = "Envoyer ma réponse";
+      $("f-submit").textContent = SUBMIT_LABEL;
     }
   }
 
@@ -594,7 +611,7 @@ const WHATSAPP = "";
     }
     $("err").textContent = "";
     lastData = d;
-    send(d);
+    if (HAS_WA) sendViaWhatsApp(d); else send(d);
   });
   $("x-retry").addEventListener("click", () => lastData && send(lastData));
   $("x-back").addEventListener("click", () => showOnly("form"));

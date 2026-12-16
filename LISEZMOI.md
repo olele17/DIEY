@@ -12,7 +12,12 @@
 
 Astuce : ouvrir `index.html?apercu` saute l'écran d'ouverture (pratique pour vérifier une modification).
 
-## Recevoir les réponses : Google Form (sans base de données)
+## Recevoir les réponses sur WhatsApp
+Le bouton « Envoyer ma réponse par WhatsApp » ouvre WhatsApp avec la réponse de l'invité
+déjà rédigée vers le numéro réglé en haut de `script.js` (`const WHATSAPP = "221787332850"`).
+L'invité n'a plus qu'à appuyer sur « Envoyer ». Pour revenir au Google Form seul, videz ce numéro.
+
+## Recevoir aussi les réponses dans un tableau : Google Form (facultatif)
 Les réponses du formulaire « Confirmez votre présence » arrivent dans un Google Form,
 et donc dans un tableau Google Sheets. Aucun serveur ni base de données à gérer.
 
