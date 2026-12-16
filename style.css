@@ -504,6 +504,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--g
 .album-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .album-grid .tile { aspect-ratio: 1; border-radius: 10px; }
 .album-grid .tile.wide { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+.album-grid.few { gap: 10px; }
+.album-grid.few .tile { grid-column: 1 / -1; aspect-ratio: 4 / 5; border-radius: 14px; }
+.album-grid.few .tile.wide { aspect-ratio: 3 / 2; }
 .album-empty {
   padding: 26px 20px; border: 1px dashed var(--line); border-radius: 16px;
   font: italic 400 19px/1.45 var(--serif); color: var(--soft); background: var(--card);

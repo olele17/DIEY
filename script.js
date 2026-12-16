@@ -321,6 +321,8 @@ const WHATSAPP = "";
       const mark = () => { if (img.naturalWidth > img.naturalHeight * 1.1) img.parentElement.classList.add("wide"); };
       img.complete ? mark() : img.addEventListener("load", mark);
     });
+    // Peu de photos : chacune s'affiche en grand, l'une sous l'autre
+    $("album-grid").classList.toggle("few", album.length <= 2);
     $("album-grid").hidden = false;
     $("album-empty").hidden = true;
     revealAll($("album-grid"));
