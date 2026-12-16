@@ -7,7 +7,7 @@
 | `style.css` | L'apparence du faire-part |
 | `script.js` | Le fonctionnement. **Le numéro WhatsApp des confirmations se règle en haut (`const WHATSAPP`).** |
 | `config.js` | Lien du Google Form, horaires, adresses, coordonnées GPS, contacts |
-| `images/` | `couple-1.jpg` (photo d'accueil + aperçu WhatsApp), `couple-2.jpg` à `couple-7.jpg` (galerie), `album-1.jpg`, `album-2.jpg`… (album photo) |
+| `images/` | `accueil.jpg` (photo d'accueil + aperçu WhatsApp), `album-1.jpg`, `album-2.jpg`… (album photo, sans trou dans la numérotation) |
 | `audio/` | `musique.m4a` (musique de fond en boucle ; un MP3 marche aussi, en changeant le nom dans `index.html` et `script.js`) |
 
 Astuce : ouvrir `index.html?apercu` saute l'écran d'ouverture (pratique pour vérifier une modification).
@@ -42,12 +42,3 @@ Pour compter les personnes attendues dans Google Sheets :
 Le site est publié sur **https://olele17.github.io/DIEY/** depuis la branche `main`
 du dépôt https://github.com/olele17/DIEY. Chaque envoi (push) sur `main` met le site
 à jour en une à deux minutes.
-
-## Photos privées de l'album (code d'accès)
-Les photos 2, 3 et 4 sont **chiffrées** dans `images/prive/album-N.bin` : sans le code,
-le fichier est illisible, même téléchargé. Sur le site, elles apparaissent comme des cases
-« Privée » ; le code les déchiffre dans le navigateur de l'invité (le code est retenu
-jusqu'à la fermeture de l'onglet).
-Les originaux sont gardés dans `_originaux_prives/` (dossier non publié sur GitHub).
-Pour changer le code ou la liste des photos privées, demandez à refaire le chiffrement
-(la liste est aussi dans `script.js`, constante `PRIVEES`).

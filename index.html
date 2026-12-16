@@ -19,7 +19,7 @@
 <meta property="og:title" content="Mamadou & Dieynaba — Invitation au mariage">
 <meta property="og:description" content="23 & 24 janvier 2027 · Jaxaay — ZAC Mbao">
 <meta property="og:url" content="https://olele17.github.io/DIEY/">
-<meta property="og:image" content="https://olele17.github.io/DIEY/images/album-1.jpg">
+<meta property="og:image" content="https://olele17.github.io/DIEY/images/accueil.jpg">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -328,26 +328,8 @@
     <p class="label reveal">Album photo</p>
     <h2 class="title reveal">Nos plus beaux souvenirs</h2>
     <div class="album-grid" id="album-grid" hidden></div>
-    <button class="btn btn-line album-unlock" id="album-unlock" type="button" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-      Voir les photos privées
-    </button>
     <p class="album-empty reveal" id="album-empty">Les photos seront ajoutées ici très bientôt.</p>
   </section>
-
-  <!-- Code d'accès des photos privées -->
-  <div class="code-dlg" id="code-dlg" role="dialog" aria-modal="true" aria-labelledby="code-title" hidden>
-    <form class="code-box" id="code-form" novalidate>
-      <span class="code-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
-      <p class="label">Photos privées</p>
-      <h3 class="code-title" id="code-title">Entrez le code d'accès</h3>
-      <p class="code-text">Ces photos sont réservées à nos proches.</p>
-      <input class="code-in" id="code-in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" aria-label="Code d'accès à 4 chiffres" placeholder="••••">
-      <p class="err" id="code-err" role="alert"></p>
-      <button class="btn btn-dark" type="submit" id="code-ok">Déverrouiller</button>
-      <button class="btn btn-line code-cancel" type="button" id="code-cancel">Annuler</button>
-    </form>
-  </div>
 
   <!-- ===================== PIED DE PAGE ===================== -->
   <footer class="sec foot">
