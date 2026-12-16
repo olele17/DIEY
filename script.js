@@ -60,7 +60,7 @@ const WHATSAPP = "";
   const musicBtn = $("music-btn");
   let hasMusic = false;
   audio.volume = 0.35;
-  exists("audio/musique.mp3").then(ok => {
+  exists("audio/musique.m4a").then(ok => {
     hasMusic = ok;
     if (ok && document.body.classList.contains("opened")) musicBtn.hidden = false;
   });

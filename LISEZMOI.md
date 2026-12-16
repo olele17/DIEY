@@ -8,7 +8,7 @@
 | `script.js` | Le fonctionnement. **Le numéro WhatsApp des confirmations se règle en haut (`const WHATSAPP`).** |
 | `config.js` | Lien du Google Form, horaires, adresses, coordonnées GPS, contacts |
 | `images/` | `couple-1.jpg` (photo d'accueil + aperçu WhatsApp), `couple-2.jpg` à `couple-7.jpg` (galerie), `album-1.jpg`, `album-2.jpg`… (album photo) |
-| `audio/` | `musique.mp3` (musique de fond, facultative) |
+| `audio/` | `musique.m4a` (musique de fond en boucle ; un MP3 marche aussi, en changeant le nom dans `index.html` et `script.js`) |
 
 Astuce : ouvrir `index.html?apercu` saute l'écran d'ouverture (pratique pour vérifier une modification).
 
