@@ -42,3 +42,12 @@ Pour compter les personnes attendues dans Google Sheets :
 Le site est publié sur **https://olele17.github.io/DIEY/** depuis la branche `main`
 du dépôt https://github.com/olele17/DIEY. Chaque envoi (push) sur `main` met le site
 à jour en une à deux minutes.
+
+## Photos privées de l'album (code d'accès)
+Les photos 2, 3, 4 et 6 sont **chiffrées** dans `images/prive/album-N.bin` : sans le code,
+le fichier est illisible, même téléchargé. Sur le site, elles apparaissent comme des cases
+« Privée » ; le code les déchiffre dans le navigateur de l'invité (le code est retenu
+jusqu'à la fermeture de l'onglet).
+Les originaux sont gardés dans `_originaux_prives/` (dossier non publié sur GitHub).
+Pour changer le code ou la liste des photos privées, demandez à refaire le chiffrement
+(la liste est aussi dans `script.js`, constante `PRIVEES`).

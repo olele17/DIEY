@@ -7,3 +7,6 @@ desktop.ini
 
 # Vidéo source de la musique (seul le son, audio/musique.m4a, est publié)
 audio/*.mp4
+
+# Originaux des photos privées (seule la version chiffrée images/prive/*.bin est publiée)
+_originaux_prives/

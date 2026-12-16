@@ -301,31 +301,100 @@ const WHATSAPP = "";
   // On cherche dans l'ordre et on s'arrête après deux numéros manquants de suite
   // (évite des dizaines de requêtes inutiles sur les données mobiles des invités).
   const ALBUM_MAX = 40;
-  let album = [];
-  (async () => {
-    const found = []; let misses = 0;
-    for (let i = 1; i <= ALBUM_MAX && misses < 2; i++) {
-      const src = `images/album-${i}.jpg`;
-      if (await exists(src)) { found.push(src); misses = 0; } else misses++;
-    }
-    return found;
-  })()
-    .then(res => {
-      album = res;
-      if (!album.length) return; // aucune photo : message « bientôt »
-      $("album-grid").innerHTML = album.map((src, i) =>
-        `<button class="tile reveal" type="button" data-i="${i}" style="transition-delay:${(i % 3) * 110}ms" aria-label="Agrandir la photo ${i + 1} de l'album">
-          <img src="${src}" alt="Album, photo ${i + 1}" loading="lazy" decoding="async">
+  // Photos privées : chiffrées (AES-GCM) dans images/prive/album-N.bin.
+  // Elles ne s'affichent qu'avec le code d'accès, qui sert de clé de déchiffrement.
+  const PRIVEES = [2, 3, 4, 6];
+  const CODE_KEY = "md-album-code";
+  let entries = [];   // { n, src } — src vide tant qu'une photo privée est verrouillée
+  let album = [];     // adresses des photos visibles (pour la visionneuse)
+
+  function renderAlbum(animate) {
+    album = entries.filter(e => e.src).map(e => e.src);
+    let v = 0;
+    $("album-grid").innerHTML = entries.map((e, i) => e.src
+      ? `<button class="tile${animate ? " reveal" : ""}" type="button" data-i="${v++}" style="transition-delay:${(i % 3) * 110}ms" aria-label="Agrandir la photo ${i + 1} de l'album">
+          <img src="${e.src}" alt="Album, photo ${i + 1}" loading="lazy" decoding="async">
+        </button>`
+      : `<button class="tile locked${animate ? " reveal" : ""}" type="button" data-lock="1" style="transition-delay:${(i % 3) * 110}ms" aria-label="Photo privée : entrer le code pour la voir">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Privée</span>
         </button>`).join("");
-      // Les photos en paysage occupent toute la largeur (pour ne couper personne)
-      $("album-grid").querySelectorAll("img").forEach(img => {
-        const mark = () => { if (img.naturalWidth > img.naturalHeight * 1.1) img.parentElement.classList.add("wide"); };
-        img.complete ? mark() : img.addEventListener("load", mark);
-      });
-      $("album-grid").hidden = false;
-      $("album-empty").hidden = true;
-      revealAll($("album-grid"));
+    // Les photos en paysage occupent toute la largeur (pour ne couper personne)
+    $("album-grid").querySelectorAll("img").forEach(img => {
+      const mark = () => { if (img.naturalWidth > img.naturalHeight * 1.1) img.parentElement.classList.add("wide"); };
+      img.complete ? mark() : img.addEventListener("load", mark);
     });
+    $("album-unlock").hidden = !entries.some(e => !e.src);
+    if (animate) revealAll($("album-grid"));
+  }
+
+  // Déchiffre une photo privée avec le code (échoue si le code est faux)
+  async function decryptPhoto(n, code) {
+    const buf = new Uint8Array(await (await fetch(`images/prive/album-${n}.bin`)).arrayBuffer());
+    const salt = buf.slice(4, 20), iv = buf.slice(20, 32), data = buf.slice(32);
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 200000, hash: "SHA-256" },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data);
+    return URL.createObjectURL(new Blob([plain], { type: "image/jpeg" }));
+  }
+  async function unlockAlbum(code) {
+    const locked = entries.filter(e => !e.src);
+    const urls = await Promise.all(locked.map(e => decryptPhoto(e.n, code)));
+    locked.forEach((e, i) => { e.src = urls[i]; });
+    try { sessionStorage.setItem(CODE_KEY, code); } catch {}
+    renderAlbum(false);
+  }
+
+  (async () => {
+    let misses = 0;
+    for (let i = 1; i <= ALBUM_MAX && misses < 2; i++) {
+      if (PRIVEES.includes(i)) { entries.push({ n: i, src: "" }); misses = 0; continue; }
+      const src = `images/album-${i}.jpg`;
+      if (await exists(src)) { entries.push({ n: i, src }); misses = 0; } else misses++;
+    }
+  })().then(async () => {
+    if (!entries.length) return; // aucune photo : message « bientôt »
+    renderAlbum(true);
+    $("album-grid").hidden = false;
+    $("album-empty").hidden = true;
+    // Code déjà saisi pendant cette visite : on déverrouille directement
+    let saved = null; try { saved = sessionStorage.getItem(CODE_KEY); } catch {}
+    if (saved) unlockAlbum(saved).catch(() => { try { sessionStorage.removeItem(CODE_KEY); } catch {} });
+  });
+
+  // Fenêtre du code d'accès
+  const codeDlg = $("code-dlg"), codeIn = $("code-in"), codeErr = $("code-err");
+  let codeFocus = null;
+  function openCode() {
+    codeFocus = document.activeElement;
+    codeErr.textContent = ""; codeIn.value = "";
+    codeDlg.hidden = false; document.body.classList.add("locked");
+    setTimeout(() => codeIn.focus(), 50);
+  }
+  function closeCode() {
+    codeDlg.hidden = true; document.body.classList.remove("locked");
+    if (codeFocus) codeFocus.focus({ preventScroll: true });
+  }
+  $("album-unlock").addEventListener("click", openCode);
+  $("code-cancel").addEventListener("click", closeCode);
+  codeDlg.addEventListener("click", e => { if (e.target === codeDlg) closeCode(); });
+  codeDlg.addEventListener("keydown", e => { if (e.key === "Escape") closeCode(); });
+  codeIn.addEventListener("input", () => { codeIn.value = codeIn.value.replace(/\D/g, "").slice(0, 4); codeErr.textContent = ""; });
+  $("code-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const code = codeIn.value.trim();
+    if (code.length !== 4) { codeErr.textContent = "Le code contient 4 chiffres."; return; }
+    if (!window.crypto || !crypto.subtle) { codeErr.textContent = "Ouvrez le site depuis son adresse internet (https) pour voir ces photos."; return; }
+    const ok = $("code-ok"); ok.disabled = true; ok.textContent = "Vérification…";
+    try {
+      await unlockAlbum(code);
+      closeCode();
+    } catch {
+      codeErr.textContent = "Code incorrect. Réessayez.";
+      const box = $("code-form"); box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+      codeIn.select();
+    } finally { ok.disabled = false; ok.textContent = "Déverrouiller"; }
+  });
 
   // Visionneuse plein écran de l'album
   const lb = $("lightbox"), lbImg = $("lb-img");
@@ -349,7 +418,10 @@ const WHATSAPP = "";
     document.body.classList.remove("locked");
     if (lastFocus) lastFocus.focus();
   }
-  $("album-grid").addEventListener("click", e => { const t = e.target.closest(".tile"); if (t) openLb(album, +t.dataset.i); });
+  $("album-grid").addEventListener("click", e => {
+    const t = e.target.closest(".tile"); if (!t) return;
+    if (t.dataset.lock) openCode(); else openLb(album, +t.dataset.i);
+  });
   $("lb-close").addEventListener("click", closeLb);
   $("lb-prev").addEventListener("click", () => show(cur - 1));
   $("lb-next").addEventListener("click", () => show(cur + 1));
