@@ -45,7 +45,7 @@ const WHATSAPP = "";
   function greet() {
     let h = "";
     try { h = decodeURIComponent(location.hash.slice(1)); } catch {}
-    const spots = document.querySelectorAll(".js-greet"); // sur l'enveloppe et sur le faire-part
+    const spots = document.querySelectorAll(".js-greet"); // sur l'enveloppe
     if (/^\p{L}[\p{L}0-9'-]{1,40}$/u.test(h) && !SECTIONS.includes(h.toLowerCase())) {
       const name = h.replace(/-/g, " ");
       spots.forEach(g => { g.textContent = "Cher(e) " + name + ","; g.hidden = false; });
@@ -86,25 +86,20 @@ const WHATSAPP = "";
     if (playMusic) setMusic(true); // la musique démarre au clic (autorisé par les navigateurs)
     else musicBtn.setAttribute("aria-pressed", "false");
   }
-  // 1) Toucher le sceau : le cachet se brise, le rabat s'ouvre, l'enveloppe glisse
-  //    et dévoile le faire-part. La musique démarre ici (geste de l'invité).
+  // Toucher le sceau : le cachet se brise, le rabat s'ouvre, puis l'écran
+  // d'ouverture glisse et dévoile directement l'accueil.
+  // La musique démarre ici (geste de l'invité, autorisé par les navigateurs).
   let envOpened = false;
   function openEnvelope() {
     if (envOpened) return;
     envOpened = true;
     cover.classList.add("unsealed");
-    setMusic(true);
-    setTimeout(() => {
-      $("env").hidden = true;
-      $("open-btn").focus({ preventScroll: true });
-    }, REDUCED ? 0 : 2300);
+    setTimeout(() => openInvitation(true), REDUCED ? 0 : 1250);
   }
   $("seal-btn").addEventListener("click", openEnvelope);
   $("env").addEventListener("click", e => { if (!e.target.closest(".seal")) openEnvelope(); });
   $("seal-btn").focus({ preventScroll: true });
 
-  // 2) « Ouvrir l'invitation » sur le faire-part : révèle le site
-  $("open-btn").addEventListener("click", () => openInvitation(true));
   // Aperçu technique : index.html?apercu ouvre directement l'invitation
   if (new URLSearchParams(location.search).has("apercu")) openInvitation(false);
 

@@ -7,7 +7,7 @@
 | `style.css` | L'apparence du faire-part |
 | `script.js` | Le fonctionnement. **Le numéro WhatsApp des confirmations se règle en haut (`const WHATSAPP`).** |
 | `config.js` | Lien du Google Form, horaires, adresses, coordonnées GPS, contacts |
-| `images/` | `faire-part.jpg` (décor du faire-part d'ouverture, déjà en place), `couple-1.jpg` (photo d'accueil + aperçu WhatsApp), `couple-2.jpg` à `couple-7.jpg` (galerie), `album-1.jpg`, `album-2.jpg`… (album photo) |
+| `images/` | `couple-1.jpg` (photo d'accueil + aperçu WhatsApp), `couple-2.jpg` à `couple-7.jpg` (galerie), `album-1.jpg`, `album-2.jpg`… (album photo) |
 | `audio/` | `musique.mp3` (musique de fond, facultative) |
 
 Astuce : ouvrir `index.html?apercu` saute l'écran d'ouverture (pratique pour vérifier une modification).

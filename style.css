@@ -95,22 +95,14 @@ img { display: block; max-width: 100%; }
 }
 
 /* =====================================================================
-   ÉCRAN D'OUVERTURE : enveloppe scellée puis faire-part
-   La carte (images/faire-part.jpg, 736 × 1308) est dimensionnée sur la
-   hauteur de l'écran ; tous les textes sont placés en % et en unités
-   « cqh » (1 cqh = 1 % de la hauteur de la carte) pour rester calés
-   exactement sur le papier, du petit téléphone à l'ordinateur.
+   ÉCRAN D'OUVERTURE : enveloppe scellée, qui s'ouvre directement sur l'accueil
+   L'enveloppe est dimensionnée sur la hauteur de l'écran ; ses textes
+   sont en unités « cqh » (1 cqh = 1 % de la hauteur de l'enveloppe).
    ===================================================================== */
 .cover {
   position: fixed; inset: 0; z-index: 100; overflow: hidden;
   background: var(--wine);
   transition: opacity 1s var(--ease), transform 1s var(--ease);
-}
-/* fond flou autour de la carte (visible sur ordinateur) */
-.cover::before {
-  content: ""; position: absolute; inset: -40px;
-  background: url("images/faire-part.jpg") center / cover;
-  filter: blur(30px) saturate(.8); opacity: .22; transform: scale(1.1);
 }
 .cover.opened { opacity: 0; transform: translateY(-100%); pointer-events: none; }
 
@@ -123,65 +115,6 @@ img { display: block; max-width: 100%; }
   container-type: size;
   box-shadow: 0 0 90px rgba(20, 4, 9, .45);
 }
-.fp-card {
-  position: absolute; inset: 0;
-  background: url("images/faire-part.jpg") center / 100% 100% no-repeat;
-  color: var(--brown);
-}
-
-/* chaque élément est centré sur la carte (axe à 48,2 % de la largeur) */
-.fp-i {
-  position: absolute; left: 48.2%; top: var(--t);
-  transform: translate(-50%, -50%);
-  width: 46%; margin: 0; text-align: center;
-  opacity: 0; translate: 0 1.2cqh;
-  transition: opacity 1.1s var(--ease), translate 1.1s var(--ease);
-  transition-delay: calc(1.5s + var(--d) * .16s);
-}
-.cover.unsealed .fp-i, .cover.is-open .fp-i { opacity: 1; translate: 0 0; }
-
-.fp-greet { font: italic 500 1.7cqh/1.2 var(--serif); color: var(--brown); }
-
-.fp-mono { display: grid; justify-items: center; gap: .4cqh; color: var(--gold); }
-.fp-letters { display: flex; align-items: center; gap: 1.6cqh; font: 500 4.6cqh/1.1 var(--serif); }
-.fp-letters span { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.fp-letters i { display: block; width: 1px; height: 5.6cqh; background: var(--gold-soft); }
-.fp-sprig { width: 13cqh; height: auto; color: var(--gold-soft); }
-
-.fp-intro {
-  font: 500 1.12cqh/1.75 var(--serif); letter-spacing: .14em; text-transform: uppercase;
-  color: var(--brown); width: 50%;
-}
-
-.fp-names { display: grid; font-weight: 400; color: var(--gold); line-height: 1; }
-.fp-names .n1, .fp-names .n2 { font: 400 4.9cqh/1.08 var(--script); white-space: nowrap; }
-.fp-names .n1 { translate: -1.8cqh 0; }
-.fp-names .n2 { translate: 1.4cqh 0; }
-.fp-names .amp { font: 400 2.5cqh/1 var(--script); margin: -.6cqh 0 -.2cqh; color: var(--gold-soft); }
-
-.fp-orn { width: 21cqh; height: auto; color: var(--gold-soft); }
-.fp-date { font: 600 2.55cqh/1 var(--serif); letter-spacing: .14em; color: var(--wine); }
-.fp-small {
-  font: 500 1.12cqh/1.7 var(--serif); letter-spacing: .14em; text-transform: uppercase; color: var(--brown);
-}
-.fp-sketch { width: 18cqh; height: auto; color: var(--gold); opacity: 0; }
-.cover.unsealed .fp-sketch, .cover.is-open .fp-sketch { opacity: .85; }
-
-.fp-open {
-  width: auto; white-space: nowrap; cursor: pointer;
-  min-height: 44px; min-height: max(44px, 4.6cqh);
-  padding: 0 2cqh;
-  background: var(--gold); border: 1px solid var(--gold); border-radius: 999px;
-  font: 600 1.2cqh/1 var(--sans); font-size: max(11px, 1.2cqh);
-  letter-spacing: .18em; text-transform: uppercase; color: var(--btn-ink);
-  box-shadow: 0 .6cqh 1.6cqh rgba(107, 31, 51, .22);
-}
-.fp-open:hover { background: #95691f; }
-.fp-open:focus-visible { outline: 1.5px solid var(--wine); outline-offset: 3px; }
-.cover.unsealed .fp-open { animation: glow 2.6s ease-in-out 3.2s infinite; }
-@keyframes glow { 50% { box-shadow: 0 0 0 .8cqh rgba(184, 151, 95, .14), 0 .6cqh 1.6cqh rgba(110, 85, 50, .14); } }
-.fp-leaf { width: 2.2cqh; height: auto; color: var(--gold-soft); }
-
 /* ---------- Enveloppe ---------- */
 .env {
   position: absolute; inset: 0; z-index: 2; cursor: pointer;
@@ -243,7 +176,6 @@ img { display: block; max-width: 100%; }
 .cover.unsealed .seal { animation: none; transform: translate(-50%, -50%) scale(1.35) rotate(-8deg); opacity: 0; }
 .cover.unsealed .env-hint { animation: none; opacity: 0; transition: opacity .3s; }
 .cover.unsealed .env-flap { transform: rotateX(180deg); opacity: 0; }
-.cover.unsealed .env { transform: translateY(110%); opacity: 0; pointer-events: none; }
 
 /* =====================================================================
    ACCUEIL
@@ -279,6 +211,11 @@ img { display: block; max-width: 100%; }
 .hero-names { margin-top: 24px; }
 .hn { font: 500 38px/1.05 var(--serif); letter-spacing: .04em; }
 .amp { font: 400 30px/1.2 var(--script); color: var(--gold); }
+.hero-invite {
+  font: italic 400 19px/1.5 var(--serif); color: var(--soft);
+  max-width: 330px; margin: 18px auto 0; text-wrap: balance;
+}
+.hero-invite strong { font-weight: 500; color: var(--wine); }
 .hero-date { font: 400 13px/1 var(--sans); letter-spacing: .3em; padding-left: .3em; }
 .hero-place { font: italic 400 19px/1.4 var(--serif); color: var(--soft); margin-top: 12px; }
 
@@ -621,7 +558,5 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--g
   .reveal { opacity: 1; transform: none; }
   .arch-inner img { transform: none; }
   .leaves { display: none; }
-  .fp-i { opacity: 1; translate: none; }
-  .fp-sketch { opacity: .85; }
   .saga-fill { transform: none; }
 }

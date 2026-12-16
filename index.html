@@ -23,78 +23,9 @@
 </head>
 <body class="locked">
 
-<!-- ===================== ÉCRAN D'OUVERTURE : enveloppe + faire-part ===================== -->
-<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="fp-names">
+<!-- ===================== ÉCRAN D'OUVERTURE : enveloppe scellée ===================== -->
+<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="env-names">
   <div class="fp" id="fp">
-
-    <!-- Le faire-part (image de fond + textes) -->
-    <div class="fp-card" aria-hidden="false">
-      <p class="fp-i fp-greet js-greet" style="--t:15.6%;--d:0" hidden></p>
-
-      <div class="fp-i fp-mono" style="--t:22%;--d:1">
-        <p class="fp-letters"><span>M</span><i></i><span>D</span></p>
-        <svg class="fp-sprig" viewBox="0 0 120 26" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
-            <path d="M58 22C46 22 32 17 18 6"/><path d="M62 22C74 22 88 17 102 6"/>
-          </g>
-          <g fill="currentColor">
-            <path d="M48 20.5c-3-4.5 0-8 3.2-8.5 0 4-1 6.6-3.2 8.5z"/><path d="M40 18.2c-4-3.2-2.6-7.6.6-8.8.9 3.8.8 6.6-.6 8.8z"/>
-            <path d="M32 14.6c-4.4-2.2-4-6.8-1-8.6 1.6 3.4 2 6.1 1 8.6z"/><path d="M25 10.6c-4.6-1.2-5.2-5.8-2.6-8.1 2.1 3 3 5.6 2.6 8.1z"/>
-            <path d="M44 21.6c4.2 1.8 7.6-.6 7.8-3.6-3.8-.4-6.2.9-7.8 3.6z"/><path d="M36 18.8c4.2 1 7.2-1.6 7-4.6-3.7.1-5.8 1.7-7 4.6z"/>
-            <path d="M28.6 14.8c4.2.4 6.6-2.6 6-5.6-3.6.7-5.4 2.6-6 5.6z"/>
-            <path d="M72 20.5c3-4.5 0-8-3.2-8.5 0 4 1 6.6 3.2 8.5z"/><path d="M80 18.2c4-3.2 2.6-7.6-.6-8.8-.9 3.8-.8 6.6.6 8.8z"/>
-            <path d="M88 14.6c4.4-2.2 4-6.8 1-8.6-1.6 3.4-2 6.1-1 8.6z"/><path d="M95 10.6c4.6-1.2 5.2-5.8 2.6-8.1-2.1 3-3 5.6-2.6 8.1z"/>
-            <path d="M76 21.6c-4.2 1.8-7.6-.6-7.8-3.6 3.8-.4 6.2.9 7.8 3.6z"/><path d="M84 18.8c-4.2 1-7.2-1.6-7-4.6 3.7.1 5.8 1.7 7 4.6z"/>
-            <path d="M91.4 14.8c-4.2.4-6.6-2.6-6-5.6 3.6.7 5.4 2.6 6 5.6z"/>
-          </g>
-        </svg>
-      </div>
-
-      <p class="fp-i fp-intro" style="--t:30.6%;--d:2">Ensemble avec leurs familles<br>vous invitent à la célébration<br>de leur mariage</p>
-
-      <h1 class="fp-i fp-names" id="fp-names" style="--t:42.4%;--d:3">
-        <span class="n1">Mamadou</span><span class="amp">&amp;</span><span class="n2">Dieynaba</span>
-      </h1>
-
-      <svg class="fp-i fp-orn" style="--t:52.6%;--d:4" viewBox="0 0 200 20" aria-hidden="true">
-        <path d="M4 10H84M116 10H196" stroke="currentColor" stroke-width=".8"/>
-        <circle cx="4" cy="10" r="1.2" fill="currentColor"/><circle cx="196" cy="10" r="1.2" fill="currentColor"/>
-        <g fill="currentColor" transform="translate(100 10)">
-          <ellipse rx="2.1" ry="5.2" cy="-5"/><ellipse rx="2.1" ry="5.2" cy="-5" transform="rotate(45)"/>
-          <ellipse rx="2.1" ry="5.2" cy="-5" transform="rotate(90)"/><ellipse rx="2.1" ry="5.2" cy="-5" transform="rotate(135)"/>
-          <ellipse rx="2.1" ry="5.2" cy="-5" transform="rotate(180)"/><ellipse rx="2.1" ry="5.2" cy="-5" transform="rotate(225)"/>
-          <ellipse rx="2.1" ry="5.2" cy="-5" transform="rotate(270)"/><ellipse rx="2.1" ry="5.2" cy="-5" transform="rotate(315)"/>
-          <circle r="2" fill="#f5efe6"/>
-        </g>
-      </svg>
-
-      <p class="fp-i fp-date" style="--t:56.2%;--d:5">23 . 01 . 2027</p>
-      <p class="fp-i fp-small" style="--t:58.9%;--d:5">Samedi 23 &amp; dimanche 24 janvier</p>
-      <p class="fp-i fp-small" style="--t:62.4%;--d:6">Jaxaay — ZAC Mbao<br>Dakar, Sénégal</p>
-
-      <!-- Gravure : baobab au bord de l'océan -->
-      <svg class="fp-i fp-sketch" style="--t:68.4%;--d:7" viewBox="0 0 200 92" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="158" cy="40" r="9" stroke-width=".6" opacity=".6"/>
-          <path d="M150 54h16M146 58h24" stroke-width=".4" opacity=".5"/>
-          <path d="M4 66C30 63 52 62 74 64" stroke-width=".7"/>
-          <path d="M126 64c22-2 46-1 70 2" stroke-width=".7"/>
-          <path d="M12 72h26M50 75h22M132 71h30M170 74h22M24 80h18M146 79h20" stroke-width=".45" opacity=".7"/>
-          <path d="M138 69c6 2.4 14 2.4 20 0" stroke-width=".7"/><path d="M148 69V58l6 8" stroke-width=".55"/>
-          <path d="M58 72C72 64 86 63 100 64s28 2 42 8" stroke-width=".8"/>
-          <path d="M60 76c14-4 30-5 40-4.5" stroke-width=".4" opacity=".6"/>
-          <path d="M91 65c1.6-9 1-17-2-24" stroke-width="1.1"/><path d="M109 65c-1.6-9-1-17 2-24" stroke-width="1.1"/>
-          <path d="M95 62c.6-6 .4-12-.6-17M104 62c-.6-6-.2-12 .8-17" stroke-width=".35" opacity=".7"/>
-          <path d="M89 41c-6-4-13-6-21-5.5M89 41c-2-6-5-11-9-14.5M111 41c6-4 13-6 21-5.5M111 41c2-6 5-11 9-15M100 43c0-7 .8-13 3-18" stroke-width=".9"/>
-          <path d="M68 35.5c-3-1-6-.6-8 .6M80 26.5c-2-2.2-4.6-3-7-2.6M132 35.5c3-1 6-.6 8 .4M120 26c1.6-2.4 4-3.4 6.6-3.2M103 25c1-2.4 3-3.6 5.4-3.6" stroke-width=".6"/>
-          <path d="M62 33c2-3 6-4 9-2M74 24c2-3 6-3.6 8.6-1.6M126 22c3-2 7-1.6 9 1M136 33c3-1.6 6.6-.8 8 1.6M98 22c2-2.6 6-3 8.4-.8" stroke-width=".5" opacity=".75"/>
-          <path d="M30 30q4-3 8 0q4-3 8 0M44 21q3-2 6 0q3-2 6 0M168 22q3-2 6 0q3-2 6 0" stroke-width=".55"/>
-        </g>
-      </svg>
-
-      <button class="fp-i fp-open" id="open-btn" type="button" style="--t:75.4%;--d:8">Ouvrir l'invitation</button>
-      <svg class="fp-i fp-leaf" style="--t:79.6%;--d:8" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 2c3 3 4.6 6 4 9.4-.5 2.6-2.2 4-4 4.6-1.8-.6-3.5-2-4-4.6C5.4 8 7 5 10 2zm0 14v3"/><path d="M10 15.6V19" stroke="currentColor" stroke-width=".8"/></svg>
-    </div>
 
     <!-- L'enveloppe scellée -->
     <div class="env" id="env">
@@ -113,7 +44,7 @@
         </svg>
         <div class="env-text">
           <p class="env-greet js-greet" hidden></p>
-          <p class="env-names">Mamadou <span>&amp;</span> Dieynaba</p>
+          <p class="env-names" id="env-names">Mamadou <span>&amp;</span> Dieynaba</p>
           <p class="env-date">23 . 01 . 2027</p>
         </div>
       </div>
@@ -151,6 +82,7 @@
       <p class="amp">&amp;</p>
       <p class="hn">Dieynaba</p>
     </div>
+    <p class="hero-invite reveal">Nous avons le plaisir de vous inviter à notre mariage, qui se tiendra le <strong>samedi 23&nbsp;janvier&nbsp;2027 à Jaxaay</strong>, puis le <strong>dimanche 24&nbsp;janvier à ZAC&nbsp;Mbao</strong>.</p>
     <div class="rule reveal"></div>
     <p class="hero-date reveal">23 &amp; 24 . 01 . 2027</p>
     <p class="hero-place reveal">Jaxaay — ZAC Mbao, Sénégal</p>
