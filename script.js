@@ -366,6 +366,31 @@ const WHATSAPP = "";
     x0 = y0 = null;
   });
 
+  // =================== Notre histoire : s'ouvre pour la lecture au clic ===================
+  (function storyEntry() {
+    const body = $("story-body"), openBtn = $("story-open"), closeBtn = $("story-close");
+    if (!body || !openBtn) return;
+    const label = openBtn.firstChild; // nœud texte du bouton
+    const set = open => {
+      body.hidden = !open;
+      openBtn.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? "Refermer l'histoire " : "Lire notre histoire ";
+    };
+    openBtn.addEventListener("click", () => {
+      if (!body.hidden) { set(false); return; }
+      set(true);
+      if (!REDUCED) { body.classList.remove("opening"); void body.offsetWidth; body.classList.add("opening"); }
+      dispatchEvent(new Event("resize")); // redessine la ligne dorée
+      const first = body.querySelector(".ch");
+      setTimeout(() => first && first.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }), 60);
+    });
+    if (closeBtn) closeBtn.addEventListener("click", () => {
+      set(false);
+      $("histoire").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+      openBtn.focus({ preventScroll: true });
+    });
+  })();
+
   // =================== Notre histoire : la ligne se dessine au défilement ===================
   (function saga() {
     const box = $("saga"), fill = $("saga-fill");
@@ -375,7 +400,8 @@ const WHATSAPP = "";
     const draw = () => {
       pending = false;
       const r = box.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.65 - r.top) / r.height));
+      if (!r.height) return; // histoire refermée
+      const p =Math.min(1, Math.max(0, (innerHeight * 0.65 - r.top) / r.height));
       fill.style.transform = "scaleY(" + p.toFixed(4) + ")";
     };
     addEventListener("scroll", () => { if (!pending) { pending = true; requestAnimationFrame(draw); } }, { passive: true });

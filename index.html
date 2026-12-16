@@ -263,6 +263,20 @@
     <p class="label reveal">Notre histoire</p>
     <h2 class="title reveal">Le fil de notre histoire</h2>
 
+    <!-- Couverture : l'histoire s'ouvre pour la lecture au clic -->
+    <div class="story-entry reveal" id="story-entry">
+      <div class="story-entry-in">
+        <p class="story-entry-kicker">Huit chapitres · 2023 – aujourd'hui</p>
+        <p class="story-entry-title">Un message, une amitié,<br>puis le choix d'une vie</p>
+        <p class="story-entry-text">D'un séminaire manqué à l'ISEG jusqu'à notre mariage : découvrez comment tout a commencé.</p>
+        <button class="btn btn-dark story-toggle" id="story-open" type="button" aria-expanded="false" aria-controls="story-body">
+          Lire notre histoire
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="story-body" id="story-body" hidden>
     <div class="saga" id="saga">
       <div class="saga-track" aria-hidden="true"><span class="saga-fill" id="saga-fill"></span></div>
       <ol class="saga-list">
@@ -361,6 +375,9 @@
       <blockquote>«&nbsp;Il nous a fallu un message pour nous trouver, des années pour nous comprendre, et une vie entière ne suffira pas pour nous aimer.&nbsp;»</blockquote>
       <div class="rule"></div>
     </figure>
+
+    <button class="btn btn-line story-close" id="story-close" type="button" aria-controls="story-body">Refermer l'histoire</button>
+    </div>
   </section>
 
   <!-- ===================== ALBUM PHOTO (après l'histoire) ===================== -->
