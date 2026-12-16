@@ -44,7 +44,7 @@ du dépôt https://github.com/olele17/DIEY. Chaque envoi (push) sur `main` met l
 à jour en une à deux minutes.
 
 ## Photos privées de l'album (code d'accès)
-Les photos 2, 3, 4 et 6 sont **chiffrées** dans `images/prive/album-N.bin` : sans le code,
+Les photos 2, 3 et 4 sont **chiffrées** dans `images/prive/album-N.bin` : sans le code,
 le fichier est illisible, même téléchargé. Sur le site, elles apparaissent comme des cases
 « Privée » ; le code les déchiffre dans le navigateur de l'invité (le code est retenu
 jusqu'à la fermeture de l'onglet).

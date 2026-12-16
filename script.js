@@ -303,7 +303,7 @@ const WHATSAPP = "";
   const ALBUM_MAX = 40;
   // Photos privées : chiffrées (AES-GCM) dans images/prive/album-N.bin.
   // Elles ne s'affichent qu'avec le code d'accès, qui sert de clé de déchiffrement.
-  const PRIVEES = [2, 3, 4, 6];
+  const PRIVEES = [2, 3, 4];
   const CODE_KEY = "md-album-code";
   let entries = [];   // { n, src } — src vide tant qu'une photo privée est verrouillée
   let album = [];     // adresses des photos visibles (pour la visionneuse)
