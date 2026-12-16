@@ -31,8 +31,7 @@ Pour compter les personnes attendues dans Google Sheets :
 - le 23 : `=SOMME.SI(D:D;"*23*";E:E)` · le 24 : `=SOMME.SI(D:D;"*24*";E:E)` · absents : `=NB.SI(D:D;"Absent*")`
   (D = colonne Présence, E = colonne Nombre de personnes ; adapter si l'ordre diffère).
 
-## Mise en ligne
-Le site est fait de fichiers simples (HTML, CSS, JS, images) : il suffit de déposer
-tout le dossier sur un hébergeur gratuit (Netlify Drop, Vercel, GitHub Pages…).
-Ensuite, dans `index.html`, remplacer `images/couple-1.jpg` de la balise `og:image`
-par l'adresse complète de l'image en ligne (nécessaire pour l'aperçu WhatsApp).
+## Mise en ligne (GitHub Pages)
+Le site est publié sur **https://olele17.github.io/DIEY/** depuis la branche `main`
+du dépôt https://github.com/olele17/DIEY. Chaque envoi (push) sur `main` met le site
+à jour en une à deux minutes.
