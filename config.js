@@ -1,5 +1,5 @@
 // =====================================================================
-//  Configuration du site — Mariage Mamadou & Dieynaba
+//  Configuration du site — Mariage Oléle & Dieynaba
 //  C'est le SEUL fichier à modifier pour mettre à jour les informations.
 // =====================================================================
 window.APP_CONFIG = {
@@ -15,7 +15,7 @@ window.APP_CONFIG = {
   // Le numéro WhatsApp des confirmations se règle en haut de script.js (constante WHATSAPP).
 
   // Titre utilisé dans les messages WhatsApp et dans l'agenda
-  EVENT_TITLE: "Mariage Mamadou & Dieynaba",
+  EVENT_TITLE: "Mariage Oléle & Dieynaba",
   DATE_23_LABEL: "Le 23 janvier",
   DATE_24_LABEL: "Le 24 janvier",
 

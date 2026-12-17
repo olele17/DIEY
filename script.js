@@ -11,7 +11,7 @@ const WHATSAPP = "";
     { titre: "Jour 1", date: "2027-01-23", lieu: "Jaxaay", recherche: "Jaxaay, Sénégal" },
     { titre: "Jour 2", date: "2027-01-24", lieu: "ZAC Mbao", recherche: "ZAC Mbao, Sénégal" },
   ];
-  const EVENT = cfg.EVENT_TITLE || "Mariage Mamadou & Dieynaba";
+  const EVENT = cfg.EVENT_TITLE || "Mariage Oléle & Dieynaba";
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -136,7 +136,7 @@ const WHATSAPP = "";
     if (!ok) return;
     const img = new Image();
     img.src = "images/accueil.jpg";
-    img.alt = "Mamadou et Dieynaba";
+    img.alt = "Oléle et Dieynaba";
     img.decoding = "async";
     img.onload = () => { $("hero-fallback").remove(); };
     $("hero-frame").querySelector(".arch-inner").append(img);
@@ -270,7 +270,7 @@ const WHATSAPP = "";
   };
   function buildIcs() {
     const now = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
-    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mamadou et Dieynaba//Invitation//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Oléle et Dieynaba//Invitation//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
     JOURS.forEach((j, i) => {
       L.push("BEGIN:VEVENT", "UID:mariage-mamadou-dieynaba-" + ymd(j.date) + "@invitation", "DTSTAMP:" + now);
       if (isTime(j.heure_debut)) {
@@ -334,7 +334,7 @@ const WHATSAPP = "";
   function show(i) {
     cur = (i + list.length) % list.length;
     lbImg.src = list[cur];
-    lbImg.alt = "Mamadou et Dieynaba, photo " + (cur + 1);
+    lbImg.alt = "Oléle et Dieynaba, photo " + (cur + 1);
     $("lb-count").textContent = (cur + 1) + " / " + list.length;
   }
   function openLb(photos, i) {

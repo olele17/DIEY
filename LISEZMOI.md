@@ -1,4 +1,4 @@
-# Faire-part en ligne — Mariage Mamadou & Dieynaba
+# Faire-part en ligne — Mariage Oléle & Dieynaba
 
 ## Fichiers
 | Fichier | Rôle |
