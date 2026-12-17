@@ -196,13 +196,13 @@ const WHATSAPP = "";
   $("places").innerHTML = JOURS.map((j, i) => {
     const hours = isTime(j.heure_debut)
       ? (isTime(j.heure_fin) ? "De " + fmtTime(j.heure_debut) + " à " + fmtTime(j.heure_fin) : "À partir de " + fmtTime(j.heure_debut))
-      : "Horaire bientôt précisé";
+      : "";
     const addr = j.adresse || (hasCoords(j) ? "Localisation exacte sur Google Maps" : "Adresse exacte bientôt précisée");
     return `<article class="card place reveal">
       <span class="pin">${PIN}</span>
       <p class="day-label">${esc(dayLabel(j, i))}</p>
       <p class="venue">${esc(j.lieu)}</p>
-      <p class="info">${esc(addr)}<br>${esc(hours)}</p>
+      <p class="info">${esc(addr)}${hours ? "<br>" + esc(hours) : ""}</p>
       <a class="btn btn-dark" href="${esc(mapsUrl(j))}" target="_blank" rel="noopener">Itinéraire Google Maps</a>
       <div class="row">
         <button class="btn btn-line sm" type="button" data-copy="${i}">Copier l'adresse</button>
